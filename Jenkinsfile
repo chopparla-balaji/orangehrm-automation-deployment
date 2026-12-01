@@ -12,7 +12,7 @@ pipeline {
         stage('Execute scripts with parallel mode') {
             steps {
                dir('Orangehrm') {
-                    bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --browser_type=firefox --is_normal_driver=true --is_parallel=true --alluredir=allure-results --clean-alluredir'
+                    bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --alluredir=allure-results --clean-alluredir'
                }
             }
         }

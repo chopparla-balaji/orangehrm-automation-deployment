@@ -1,28 +1,55 @@
-# orangehrm-automation-deployment
+
+# OrangeHRM Automation Deployment
 
 ![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-blue)
 ![Pipeline](https://img.shields.io/badge/Pipeline-Automation-green)
 ![Windows Agent](https://img.shields.io/badge/Windows-Agent-0078D4)
 ![Allure Report](https://img.shields.io/badge/Allure-Report-FF6B35)
 
-Jenkins SCM deployment configuration for the **OrangeHRM Automation Framework** (CI/CD pipeline execution and test automation through Jenkins).
+## Project Overview
 
-## Pipeline
+This repository contains the Jenkins pipeline configuration for the OrangeHRM Automation Framework.
 
-`Jenkinsfile` runs on a Windows agent:
+It automates test execution using Pytest and Selenium on a Windows agent and generates Allure test results.
 
-1. **Connect git repo** — clones the OrangeHRM Automation Framework repository from GitHub.
-2. **Execute scripts with parallel mode** — runs Pytest tests with Firefox driver in parallel mode, generates Allure report results into `allure-results/`.
+## Pipeline Stages
+
+1. **Connect Git Repository** – Clones the OrangeHRM Automation Framework from GitHub.
+2. **Execute Test Scripts** – Runs Pytest test cases sequentially using Firefox.
+3. **Generate Allure Results** – Stores test results in the `allure-results/` directory.
 
 ## Prerequisites
 
-- Windows agent with Python, `pytest`, and `allure-pytest`.
-- Firefox and matching geckodriver.
-- Allure Jenkins Plugin and Commandline tool configured.
+- Jenkins with a Windows agent.
+- Python and required packages (`pytest`, `selenium`, `allure-pytest`).
+- Firefox and compatible GeckoDriver.
+- Allure Jenkins Plugin and Commandline configured in Jenkins.
 
 ## Usage
 
-Create a Jenkins **Pipeline** job using `Jenkinsfile`, check out the test repo, set the target test path in the pipeline's pytest command, run, and open the **Allure Report**.
+1. Create a Jenkins Pipeline job.
+2. Configure the GitHub repository.
+3. Select the `main` branch.
+4. Set the script path to `Jenkinsfile`.
+5. Run the Jenkins pipeline.
+6. Check the test execution results and Allure report.
 
+## Test Execution Command
 
+```bash
+pytest -v -s -p no:cacheprovider tests/test_sample.py --alluredir=allure-results --clean-alluredir
+```
 
+## Tools & Technologies
+
+- Jenkins
+- Python
+- Pytest
+- Selenium
+- Firefox
+- Allure
+- Git & GitHub
+
+---
+
+**Purpose:** Automating OrangeHRM test execution and reporting through Jenkins CI/CD.
