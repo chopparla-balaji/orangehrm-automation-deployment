@@ -9,7 +9,7 @@ pipeline {
                 }
             }
         }
-        stage('Execute scripts with parallel mode') {
+        stage('Execute OrangeHRM automation test scripts') {
             steps {
                dir('Orangehrm') {
                     bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --alluredir=allure-results --clean-alluredir'
