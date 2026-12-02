@@ -6,8 +6,8 @@ pipeline {
         stage('Connect Git Repository') {
             steps {
                 dir('Orangehrm') {
-                    git branch: 'main',
-                    url: 'https://github.com/chopparla-balaji/orangehrm-automation-framework'
+                    url: 'https://github.com/chopparla-balaji/orangehrm-automation-framework',
+                    git branch: 'main'
                 }
             }
         }
