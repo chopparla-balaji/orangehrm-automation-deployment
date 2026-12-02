@@ -4,6 +4,8 @@
 ![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-blue)
 ![Pipeline](https://img.shields.io/badge/Pipeline-Automation-green)
 ![Windows Agent](https://img.shields.io/badge/Windows-Agent-0078D4)
+![Python](https://img.shields.io/badge/Python-3.11+-blue)
+![Selenium](https://img.shields.io/badge/Selenium-4-43B02A)
 ![Allure Report](https://img.shields.io/badge/Allure-Report-FF6B35)
 
 ## Project Overview

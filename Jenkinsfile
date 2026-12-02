@@ -11,14 +11,14 @@ pipeline {
                 }
             }
         }
-        stage('Install packages') {
+        stage('Install Packages') {
             steps {
                 dir('Orangehrm') {
                     bat 'pip install -r requirements.txt'
                 }
             }
         }
-        stage('Execute OrangeHRM automation test scripts') {
+        stage('Execute OrangeHRM Automation Test Scripts') {
             steps {
                dir('Orangehrm') {
                     bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --browser_type=chrome --alluredir=allure-results --clean-alluredir'
