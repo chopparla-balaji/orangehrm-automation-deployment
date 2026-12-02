@@ -18,7 +18,7 @@ It automates test execution using Pytest and Selenium on a Windows agent and gen
 
 ## Pipeline Stages
 
-1. **Connect Git Repository** – Clones the OrangeHRM Automation Framework from GitHub into the `Orangehrm/` directory.
+1. **Connect GitHub Repository** – Clones the OrangeHRM Automation Framework from GitHub into the `Orangehrm/` directory.
 2. **Install Packages** – Installs all required Python dependencies from `requirements.txt`.
 3. **Execute OrangeHRM Automation Test Scripts** – Runs Pytest test cases sequentially using Chrome and stores results in `allure-results/`.
 
