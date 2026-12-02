@@ -1,7 +1,9 @@
 pipeline {
-    agent any
+    agent {
+        label 'windows'
+    }
     stages {
-        stage('Connect git repo') {
+        stage('Connect Git Repository') {
             steps {
                 dir('Orangehrm') {
                     git branch: 'main',
@@ -9,10 +11,17 @@ pipeline {
                 }
             }
         }
+        stage('Install packages') {
+            steps {
+                dir('Orangehrm') {
+                    bat 'pip install -r requirements.txt'
+                }
+            }
+        }
         stage('Execute OrangeHRM automation test scripts') {
             steps {
                dir('Orangehrm') {
-                    bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --alluredir=allure-results --clean-alluredir'
+                    bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --browser_type=chrome --alluredir=allure-results --clean-alluredir'
                }
             }
         }
