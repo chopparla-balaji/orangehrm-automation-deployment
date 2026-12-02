@@ -3,7 +3,7 @@ pipeline {
         label 'windows'
     }
     stages {
-        stage('Connect Git Repository') {
+        stage('Connect GitHub Repository') {
             steps {
                 dir('Orangehrm') {
                     url: 'https://github.com/chopparla-balaji/orangehrm-automation-framework',
