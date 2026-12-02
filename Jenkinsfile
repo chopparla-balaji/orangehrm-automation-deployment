@@ -21,7 +21,7 @@ pipeline {
         stage('Execute OrangeHRM Automation Test Scripts') {
             steps {
                dir('Orangehrm') {
-                    bat 'pytest -v -s -p no:cacheprovider tests/test_sample.py --browser_type=chrome --alluredir=allure-results --clean-alluredir'
+                    bat 'pytest -v -s -p no:cacheprovider tests/ --browser_type=chrome --alluredir=allure-results --clean-alluredir'
                }
             }
         }
